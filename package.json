@@ -1,0 +1,129 @@
+{
+  "name": "explorer-file-colors",
+  "displayName": "Explorer File Colors",
+  "description": "Color and badge files in the VS Code Explorer based on file extension or regex rules.",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "test": "npm run compile && vscode-test",
+    "package": "vsce package",
+    "package:prerelease": "vsce package --pre-release"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Explorer File Colors",
+      "properties": {
+        "explorerFileColors.rules": {
+          "type": "array",
+          "default": [
+            {
+              "pattern": "\\.tsx?$",
+              "color": "explorerFileColors.typescript",
+              "badge": "TS",
+              "tooltip": "TypeScript file"
+            },
+            {
+              "pattern": "\\.(spec|test)\\.",
+              "color": "explorerFileColors.test",
+              "badge": "T",
+              "tooltip": "Test file"
+            },
+            {
+              "pattern": "\\.generated\\.",
+              "color": "explorerFileColors.generated",
+              "badge": "G",
+              "tooltip": "Generated file"
+            }
+          ],
+          "description": "Regex rules for coloring and badging files in the Explorer. Rules are tested against both the file name and the full path.",
+          "items": {
+            "type": "object",
+            "required": [
+              "pattern",
+              "color"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "JavaScript regular expression pattern. Tested against both file name and full path."
+              },
+              "flags": {
+                "type": "string",
+                "description": "Optional JavaScript RegExp flags, for example i. Avoid g because rules are reused.",
+                "default": ""
+              },
+              "color": {
+                "type": "string",
+                "description": "Theme color ID to use for the file decoration color. Use a contributed color such as explorerFileColors.typescript or a built-in VS Code theme color."
+              },
+              "badge": {
+                "type": "string",
+                "description": "Optional short badge. VS Code displays best with one or two characters."
+              },
+              "tooltip": {
+                "type": "string",
+                "description": "Optional tooltip text for the decoration."
+              },
+              "propagate": {
+                "type": "boolean",
+                "description": "Whether this decoration should propagate up to parent folders.",
+                "default": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "explorerFileColors.typescript",
+        "description": "Explorer decoration color for TypeScript files.",
+        "defaults": {
+          "dark": "#4FC1FF",
+          "light": "#007ACC",
+          "highContrast": "#4FC1FF"
+        }
+      },
+      {
+        "id": "explorerFileColors.test",
+        "description": "Explorer decoration color for test files.",
+        "defaults": {
+          "dark": "#777777",
+          "light": "#AAAAAA",
+          "highContrast": "#C586C0"
+        }
+      },
+      {
+        "id": "explorerFileColors.generated",
+        "description": "Explorer decoration color for generated files.",
+        "defaults": {
+          "dark": "#D7BA7D",
+          "light": "#795E26",
+          "highContrast": "#D7BA7D"
+        }
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.0",
+    "@vscode/vsce": "^2.32.0",
+    "typescript": "^5.4.5"
+  }
+}
