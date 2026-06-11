@@ -3,8 +3,13 @@
   "displayName": "Explorer File Colors",
   "description": "Color and badge files in the VS Code Explorer based on file extension or regex rules.",
   "version": "0.0.1",
-  "publisher": "your-publisher-name",
+  "publisher": "mfascia",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/mfascia/VSCodeExplorerFileColors"
+  },
   "license": "MIT",
+  "icon": "images/icon-256x256.jpg",
   "engines": {
     "vscode": "^1.90.0"
   },
