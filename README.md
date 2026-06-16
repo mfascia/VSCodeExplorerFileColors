@@ -9,8 +9,8 @@ This extension uses VS Code's `FileDecorationProvider` API. That means it can ad
 - Match files by JavaScript regular expression.
 - Match against both the file name and the full file path.
 - Add a short Explorer badge, such as `TS`, `T`, or `G`.
-- Use custom theme colors contributed by the extension.
-- Reuse built-in VS Code theme color IDs.
+- Use 10 overrideable color presets contributed by the extension.
+- Reuse built-in VS Code theme color IDs, including `gitDecoration.*` and `charts.*`.
 - Refresh decorations when settings change.
 
 ## Example settings
@@ -22,19 +22,19 @@ Add rules to your user or workspace `settings.json`:
   "explorerFileColors.rules": [
     {
       "pattern": "\\.tsx?$",
-      "color": "explorerFileColors.typescript",
+      "color": "explorerFileColors.custom01",
       "badge": "TS",
       "tooltip": "TypeScript file"
     },
     {
       "pattern": "\\.(spec|test)\\.",
-      "color": "explorerFileColors.test",
+      "color": "explorerFileColors.custom02",
       "badge": "T",
       "tooltip": "Test file"
     },
     {
       "pattern": "src/generated/.*\\.json$",
-      "color": "explorerFileColors.generated",
+      "color": "explorerFileColors.custom03",
       "badge": "G",
       "tooltip": "Generated JSON"
     }
@@ -44,14 +44,21 @@ Add rules to your user or workspace `settings.json`:
 
 ## Customizing colors
 
-Rules use VS Code **theme color IDs**, not raw hex colors. For example, this rule points at the color ID `explorerFileColors.test`:
+Rules use VS Code **theme color IDs**, not raw hex colors. You can point a rule at:
+
+- One of the extension's 10 preset IDs: `explorerFileColors.custom01` through `explorerFileColors.custom10`
+- VS Code built-in decoration colors such as `gitDecoration.*`
+- VS Code built-in chart colors such as `charts.*`
+- Other theme color IDs like `foreground`, `descriptionForeground`, `errorForeground`, or `warningForeground`
+
+For example, this rule points at the preset color ID `explorerFileColors.custom02`:
 
 ```json
 {
   "explorerFileColors.rules": [
     {
       "pattern": "_test\\.go$",
-      "color": "explorerFileColors.test",
+      "color": "explorerFileColors.custom02",
       "badge": "T",
       "tooltip": "Go test file"
     }
@@ -59,14 +66,15 @@ Rules use VS Code **theme color IDs**, not raw hex colors. For example, this rul
 }
 ```
 
-To change what that color actually looks like, override it with VS Code's built-in `workbench.colorCustomizations` setting:
+To change what a preset looks like, override it with VS Code's built-in `workbench.colorCustomizations` setting:
 
 ```json
 {
   "workbench.colorCustomizations": {
-    "explorerFileColors.test": "#00FFAA",
-    "explorerFileColors.typescript": "#4FC1FF",
-    "explorerFileColors.generated": "#D7BA7D"
+    "explorerFileColors.custom01": "#4FC1FF",
+    "explorerFileColors.custom02": "#00FFAA",
+    "explorerFileColors.custom03": "#D7BA7D",
+    "explorerFileColors.custom10": "#6A9955"
   }
 }
 ```
@@ -80,22 +88,31 @@ For example, to make Go test files bright green in a specific workspace:
   "explorerFileColors.rules": [
     {
       "pattern": "_test\\.go$",
-      "color": "explorerFileColors.test",
+      "color": "explorerFileColors.custom02",
       "badge": "T",
       "tooltip": "Go test file"
     }
   ],
   "workbench.colorCustomizations": {
-    "explorerFileColors.test": "#00FFAA"
+    "explorerFileColors.custom02": "#00FFAA"
   }
 }
 ```
 
-The extension contributes these color IDs by default:
+The extension contributes these 10 preset color IDs by default:
 
-- `explorerFileColors.typescript`
-- `explorerFileColors.test`
-- `explorerFileColors.generated`
+- `explorerFileColors.custom01`
+- `explorerFileColors.custom02`
+- `explorerFileColors.custom03`
+- `explorerFileColors.custom04`
+- `explorerFileColors.custom05`
+- `explorerFileColors.custom06`
+- `explorerFileColors.custom07`
+- `explorerFileColors.custom08`
+- `explorerFileColors.custom09`
+- `explorerFileColors.custom10`
+
+All 10 presets are overrideable with `workbench.colorCustomizations`.
 
 You can also use VS Code's built-in theme color IDs directly in a rule, for example:
 
@@ -111,7 +128,7 @@ You can also use VS Code's built-in theme color IDs directly in a rule, for exam
 }
 ```
 
-Useful built-in color IDs include:
+Useful built-in color IDs from the contributed setting enum include:
 
 ```text
 gitDecoration.addedResourceForeground
@@ -171,7 +188,7 @@ Match TypeScript files:
 ```json
 {
   "pattern": "\\.tsx?$",
-  "color": "explorerFileColors.typescript",
+  "color": "explorerFileColors.custom01",
   "badge": "TS"
 }
 ```
@@ -181,7 +198,7 @@ Match any Go test file ending in `_test.go`:
 ```json
 {
   "pattern": "_test\\.go$",
-  "color": "explorerFileColors.test",
+  "color": "explorerFileColors.custom02",
   "badge": "T",
   "tooltip": "Go test file"
 }
@@ -192,7 +209,7 @@ Match generated files:
 ```json
 {
   "pattern": "\\.generated\\.",
-  "color": "explorerFileColors.generated",
+  "color": "explorerFileColors.custom03",
   "badge": "G",
   "tooltip": "Generated file"
 }
@@ -203,7 +220,7 @@ Match files inside a specific folder:
 ```json
 {
   "pattern": "src/generated/.*\\.json$",
-  "color": "explorerFileColors.generated",
+  "color": "explorerFileColors.custom03",
   "badge": "G"
 }
 ```

@@ -34,29 +34,32 @@
       "properties": {
         "explorerFileColors.rules": {
           "type": "array",
+          "scope": "resource",
+          "markdownDescription": "Rules for coloring and badging files in the Explorer. Each rule matches the file name or full path using a JavaScript regular expression.",
           "default": [
             {
-              "pattern": "\\.tsx?$",
-              "color": "explorerFileColors.typescript",
+              "pattern": "\\\\.tsx?$",
+              "color": "explorerFileColors.custom01",
               "badge": "TS",
               "tooltip": "TypeScript file"
             },
             {
-              "pattern": "\\.(spec|test)\\.",
-              "color": "explorerFileColors.test",
+              "pattern": "_test\\\\.go$",
+              "color": "explorerFileColors.custom02",
               "badge": "T",
-              "tooltip": "Test file"
+              "tooltip": "Go test file"
             },
             {
-              "pattern": "\\.generated\\.",
-              "color": "explorerFileColors.generated",
-              "badge": "G",
-              "tooltip": "Generated file"
+              "pattern": "\\\\.md$",
+              "flags": "i",
+              "color": "explorerFileColors.custom03",
+              "badge": "MD",
+              "tooltip": "Markdown file"
             }
           ],
-          "description": "Regex rules for coloring and badging files in the Explorer. Rules are tested against both the file name and the full path.",
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "pattern",
               "color"
@@ -64,29 +67,58 @@
             "properties": {
               "pattern": {
                 "type": "string",
-                "description": "JavaScript regular expression pattern. Tested against both file name and full path."
-              },
-              "flags": {
-                "type": "string",
-                "description": "Optional JavaScript RegExp flags, for example i. Avoid g because rules are reused.",
-                "default": ""
+                "markdownDescription": "JavaScript regular expression matched against the file name and full path. Example: `_test\\\\.go$` matches files ending in `_test.go`."
               },
               "color": {
                 "type": "string",
-                "description": "Theme color ID to use for the file decoration color. Use a contributed color such as explorerFileColors.typescript or a built-in VS Code theme color."
+                "markdownDescription": "VS Code theme color ID. Use one of this extension's custom colors, a built-in VS Code color, or a color customized via `workbench.colorCustomizations`.",
+                "default": "explorerFileColors.custom01",
+                "enum": [
+                  "explorerFileColors.custom01",
+                  "explorerFileColors.custom02",
+                  "explorerFileColors.custom03",
+                  "explorerFileColors.custom04",
+                  "explorerFileColors.custom05",
+                  "explorerFileColors.custom06",
+                  "explorerFileColors.custom07",
+                  "explorerFileColors.custom08",
+                  "explorerFileColors.custom09",
+                  "explorerFileColors.custom10",
+                  "gitDecoration.addedResourceForeground",
+                  "gitDecoration.modifiedResourceForeground",
+                  "gitDecoration.deletedResourceForeground",
+                  "gitDecoration.untrackedResourceForeground",
+                  "gitDecoration.ignoredResourceForeground",
+                  "gitDecoration.conflictingResourceForeground",
+                  "charts.red",
+                  "charts.blue",
+                  "charts.yellow",
+                  "charts.orange",
+                  "charts.green",
+                  "charts.purple",
+                  "foreground",
+                  "descriptionForeground",
+                  "errorForeground",
+                  "warningForeground"
+                ]
               },
               "badge": {
                 "type": "string",
-                "description": "Optional short badge. VS Code displays best with one or two characters."
+                "maxLength": 2,
+                "markdownDescription": "Optional one- or two-character Explorer badge. Examples: `TS`, `T`, `G`, `MD`."
               },
               "tooltip": {
                 "type": "string",
-                "description": "Optional tooltip text for the decoration."
+                "markdownDescription": "Optional tooltip shown when hovering the decoration."
+              },
+              "flags": {
+                "type": "string",
+                "markdownDescription": "Optional JavaScript regex flags, for example `i` for case-insensitive matching. The extension should ignore stateful flags like `g` and `y`."
               },
               "propagate": {
                 "type": "boolean",
-                "description": "Whether this decoration should propagate up to parent folders.",
-                "default": false
+                "default": false,
+                "markdownDescription": "Whether the decoration should propagate to parent folders."
               }
             }
           }
@@ -95,8 +127,8 @@
     },
     "colors": [
       {
-        "id": "explorerFileColors.typescript",
-        "description": "Explorer decoration color for TypeScript files.",
+        "id": "explorerFileColors.custom01",
+        "description": "Explorer File Colors custom color 01.",
         "defaults": {
           "dark": "#4FC1FF",
           "light": "#007ACC",
@@ -104,31 +136,86 @@
         }
       },
       {
-        "id": "explorerFileColors.test",
-        "description": "Explorer decoration color for test files.",
+        "id": "explorerFileColors.custom02",
+        "description": "Explorer File Colors custom color 02.",
         "defaults": {
-          "dark": "#777777",
-          "light": "#AAAAAA",
+          "dark": "#C586C0",
+          "light": "#AF00DB",
           "highContrast": "#C586C0"
         }
       },
       {
-        "id": "explorerFileColors.generated",
-        "description": "Explorer decoration color for generated files.",
+        "id": "explorerFileColors.custom03",
+        "description": "Explorer File Colors custom color 03.",
         "defaults": {
           "dark": "#D7BA7D",
           "light": "#795E26",
           "highContrast": "#D7BA7D"
         }
+      },
+      {
+        "id": "explorerFileColors.custom04",
+        "description": "Explorer File Colors custom color 04.",
+        "defaults": {
+          "dark": "#B5CEA8",
+          "light": "#098658",
+          "highContrast": "#B5CEA8"
+        }
+      },
+      {
+        "id": "explorerFileColors.custom05",
+        "description": "Explorer File Colors custom color 05.",
+        "defaults": {
+          "dark": "#F48771",
+          "light": "#D16969",
+          "highContrast": "#F48771"
+        }
+      },
+      {
+        "id": "explorerFileColors.custom06",
+        "description": "Explorer File Colors custom color 06.",
+        "defaults": {
+          "dark": "#CE9178",
+          "light": "#A31515",
+          "highContrast": "#CE9178"
+        }
+      },
+      {
+        "id": "explorerFileColors.custom07",
+        "description": "Explorer File Colors custom color 07.",
+        "defaults": {
+          "dark": "#DCDCAA",
+          "light": "#795E26",
+          "highContrast": "#DCDCAA"
+        }
+      },
+      {
+        "id": "explorerFileColors.custom08",
+        "description": "Explorer File Colors custom color 08.",
+        "defaults": {
+          "dark": "#9CDCFE",
+          "light": "#001080",
+          "highContrast": "#9CDCFE"
+        }
+      },
+      {
+        "id": "explorerFileColors.custom09",
+        "description": "Explorer File Colors custom color 09.",
+        "defaults": {
+          "dark": "#F2CC60",
+          "light": "#B89500",
+          "highContrast": "#F2CC60"
+        }
+      },
+      {
+        "id": "explorerFileColors.custom10",
+        "description": "Explorer File Colors custom color 10.",
+        "defaults": {
+          "dark": "#6A9955",
+          "light": "#008000",
+          "highContrast": "#6A9955"
+        }
       }
     ]
-  },
-  "devDependencies": {
-    "@types/node": "^20.14.0",
-    "@types/vscode": "^1.90.0",
-    "@vscode/test-cli": "^0.0.10",
-    "@vscode/test-electron": "^2.4.0",
-    "@vscode/vsce": "^2.32.0",
-    "typescript": "^5.4.5"
   }
 }
